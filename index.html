@@ -296,7 +296,7 @@ body>main section[id],body>main .feature-card[id]{scroll-margin-top:205px!import
 @media(max-width:640px){body>main{padding-top:210px!important}body>main section[id],body>main .feature-card[id]{scroll-margin-top:225px!important}}
 </style>
 
-<link rel="stylesheet" href="https://univers.rodolphetorrestirado.com/shared/universal-actions.css?v=20261214-1">
+<link rel="stylesheet" href="https://mon-univers.rodolphetorrestirado.com/shared/universal-actions.css?v=20261214-1">
 </head>
 <body>
 <header>
@@ -396,10 +396,10 @@ body>main section[id],body>main .feature-card[id]{scroll-margin-top:205px!import
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
-(()=>{const url='https://lsvfgknxxbhpsgptfxwt.supabase.co',key='sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM';const central=window.supabase.createClient(url,key,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.MON_UNIVERS_CENTRAL=central;let signoutTask=null;const clearCentralSession=()=>{if(!signoutTask)signoutTask=central.auth.signOut({scope:'local'}).catch(error=>console.warn('Déconnexion centrale Univers espace créatif',error)).finally(()=>{signoutTask=null;});return signoutTask;};const signoutChannel=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('mu-central-signout-v1'):null;signoutChannel?.addEventListener('message',event=>{if(event.data?.type==='MU_CENTRAL_SIGNOUT')clearCentralSession();});window.addEventListener('message',event=>{let host='';try{host=new URL(event.origin).hostname.replace(/^www\./,'')}catch{return}if(host!=='univers.rodolphetorrestirado.com'||event.source!==window.parent||event.data?.type!=='MU_CENTRAL_SIGNOUT')return;signoutChannel?.postMessage({type:'MU_CENTRAL_SIGNOUT'});clearCentralSession();});function showError(message){let box=document.getElementById('mu-sso-error');if(!box){box=document.createElement('div');box.id='mu-sso-error';box.setAttribute('role','alert');box.style.cssText='position:fixed;z-index:99999;top:12px;left:12px;right:12px;padding:14px 18px;border:1px solid #d88;border-radius:14px;background:#fff0f0;color:#7a1820;font:600 14px/1.5 system-ui,sans-serif;box-shadow:0 8px 30px #0002';document.body.prepend(box);}box.textContent='Connexion Univers impossible : '+message;} (async()=>{try{async function requestCentralAppSession(){
+(()=>{const url='https://lsvfgknxxbhpsgptfxwt.supabase.co',key='sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM';const central=window.supabase.createClient(url,key,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.MON_UNIVERS_CENTRAL=central;let signoutTask=null;const clearCentralSession=()=>{if(!signoutTask)signoutTask=central.auth.signOut({scope:'local'}).catch(error=>console.warn('Déconnexion centrale Univers espace créatif',error)).finally(()=>{signoutTask=null;});return signoutTask;};const signoutChannel=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('mu-central-signout-v1'):null;signoutChannel?.addEventListener('message',event=>{if(event.data?.type==='MU_CENTRAL_SIGNOUT')clearCentralSession();});window.addEventListener('message',event=>{let host='';try{host=new URL(event.origin).hostname.replace(/^www\./,'')}catch{return}if(host!=='mon-univers.rodolphetorrestirado.com'||event.source!==window.parent||event.data?.type!=='MU_CENTRAL_SIGNOUT')return;signoutChannel?.postMessage({type:'MU_CENTRAL_SIGNOUT'});clearCentralSession();});function showError(message){let box=document.getElementById('mu-sso-error');if(!box){box=document.createElement('div');box.id='mu-sso-error';box.setAttribute('role','alert');box.style.cssText='position:fixed;z-index:99999;top:12px;left:12px;right:12px;padding:14px 18px;border:1px solid #d88;border-radius:14px;background:#fff0f0;color:#7a1820;font:600 14px/1.5 system-ui,sans-serif;box-shadow:0 8px 30px #0002';document.body.prepend(box);}box.textContent='Connexion Univers impossible : '+message;} (async()=>{try{async function requestCentralAppSession(){
  if(window.parent===window)return null;
  let parentOrigin='';try{parentOrigin=new URL(document.referrer).origin;}catch{}
- if(!['https://univers.rodolphetorrestirado.com','https://www.univers.rodolphetorrestirado.com'].includes(parentOrigin))return null;
+ if(!['https://mon-univers.rodolphetorrestirado.com','https://www.mon-univers.rodolphetorrestirado.com'].includes(parentOrigin))return null;
  const nonce=crypto.randomUUID();
  return await new Promise(resolve=>{
   const finish=value=>{window.removeEventListener('message',listener);resolve(value);};
@@ -416,10 +416,10 @@ body>main section[id],body>main .feature-card[id]{scroll-margin-top:205px!import
 <script src="/assets/central-workspace.js?v=1" defer></script>
 <script src="/assets/access-roles.js?v=1" defer></script>
 
-<script src="https://univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-14" defer></script>
-<script src="https://univers.rodolphetorrestirado.com/window-manager.js?v=20261206-4" defer></script>
+<script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-14" defer></script>
+<script src="https://mon-univers.rodolphetorrestirado.com/window-manager.js?v=20261206-4" defer></script>
 <script type="module" src="assets/i18n.js"></script>
 
-<script src="https://univers.rodolphetorrestirado.com/shared/universal-actions.js?v=20261214-1" defer></script>
+<script src="https://mon-univers.rodolphetorrestirado.com/shared/universal-actions.js?v=20261214-1" defer></script>
 </body>
 </html>
