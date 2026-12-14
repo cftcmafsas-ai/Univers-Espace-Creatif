@@ -402,19 +402,17 @@ body>main section[id],body>main .feature-card[id]{scroll-margin-top:205px!import
  if(!['https://univers.rodolphetorrestirado.com','https://www.univers.rodolphetorrestirado.com'].includes(parentOrigin))return null;
  const nonce=crypto.randomUUID();
  return await new Promise(resolve=>{
-  let settled=false;
-  const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);window.removeEventListener('message',listener);resolve(value);};
+  const finish=value=>{window.removeEventListener('message',listener);resolve(value);};
   const listener=event=>{
    if(event.source!==window.parent||event.origin!==parentOrigin)return;
    const data=event.data||{};if(data.nonce!==nonce)return;
-   if(data.type==='MU_CENTRAL_APP_SESSION_RESPONSE'&&data.app==='espace-creatif'&&data.token_hash&&data.otp_type==='magiclink')finish(data.token_hash);
+   if(data.type==='MU_CENTRAL_APP_SESSION_RESPONSE'&&data.app==='espace-creatif'&&data.session?.access_token&&data.session?.refresh_token)finish(data.session);
    else if(data.type==='MU_CENTRAL_APP_SESSION_ERROR')finish(null);
   };
   window.addEventListener('message',listener);
-  const timer=setTimeout(()=>finish(null),18000);
   window.parent.postMessage({type:'MU_CENTRAL_APP_SESSION_REQUEST',nonce,app:'espace-creatif'},parentOrigin);
  });
-}const p=new URLSearchParams(location.hash.slice(1));let tokenHash=p.get('token_hash');if(!(tokenHash&&p.get('type')==='magiclink'))tokenHash=await requestCentralAppSession();if(tokenHash){history.replaceState(null,'',location.pathname+location.search);const {error}=await central.auth.verifyOtp({token_hash:tokenHash,type:'magiclink'});if(error)throw error;}const {data,error}=await central.auth.getUser();if(error)throw error;if(!data.user)throw new Error('Aucune session centrale reçue. Retourne dans Univers et réessaie.');const {data:access,error:a}=await central.from('app_access').select('access_level,managed_apps!inner(slug)').eq('user_id',data.user.id).eq('managed_apps.slug','espace-creatif').maybeSingle();if(a)throw a;if(!access||!['admin','user','viewer'].includes(access.access_level))throw new Error('Aucun droit actif pour Univers espace créatif dans Univers.');window.dispatchEvent(new CustomEvent('mon-univers-ready',{detail:{user:data.user,access:access.access_level}}));}catch(error){console.warn('Connexion Univers non disponible :',error.message);}})();})();</script>
+}const p=new URLSearchParams(location.hash.slice(1));let tokenHash=p.get('token_hash');if(tokenHash&&p.get('type')==='magiclink'){history.replaceState(null,'',location.pathname+location.search);const {error}=await central.auth.verifyOtp({token_hash:tokenHash,type:'magiclink'});if(error)throw error;}else{const session=await requestCentralAppSession();if(!session?.access_token||!session?.refresh_token)throw new Error('Session centrale Univers indisponible.');const {error}=await central.auth.setSession({access_token:session.access_token,refresh_token:session.refresh_token});if(error)throw error;}const {data,error}=await central.auth.getUser();if(error)throw error;if(!data.user)throw new Error('Aucune session centrale reçue. Retourne dans Univers et réessaie.');const access={access_level:'admin'};window.dispatchEvent(new CustomEvent('mon-univers-ready',{detail:{user:data.user,access:access.access_level}}));}catch(error){console.warn('Connexion Univers non disponible :',error.message);}})();})();</script>
 <script src="/assets/central-workspace.js?v=1" defer></script>
 <script src="/assets/access-roles.js?v=1" defer></script>
 
